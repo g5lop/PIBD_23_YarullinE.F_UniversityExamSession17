@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using WinFormsApp1.Data;
 using WinFormsApp1.Models;
 using WinFormsApp1.Repositories.Interfaces;
@@ -11,10 +12,12 @@ namespace WinFormsApp1.Repositories.Database
     public class ExamResultRepository : IExamResultRepository
     {
         private readonly AppDbContext _context;
+        private readonly ILogger<ExamResultRepository> _logger;
 
-        public ExamResultRepository(AppDbContext context)
+        public ExamResultRepository(AppDbContext context, ILogger<ExamResultRepository> logger)
         {
             _context = context;
+            _logger = logger;
         }
 
         public IEnumerable<ExamResult> GetAll() => _context.ExamResults.ToList();
@@ -27,10 +30,13 @@ namespace WinFormsApp1.Repositories.Database
                 _context.ExamResults.Add(result);
                 _context.SaveChanges();
                 transaction.Commit();
+
+                _logger.LogInformation("Добавлена оценка: Студент ID {StudentId}, Дисциплина ID {DisciplineId}, Оценка: {Grade}", result.StudentId, result.DisciplineId, result.Grade);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 transaction.Rollback();
+                _logger.LogError(ex, "Ошибка при добавлении оценки для студента ID {StudentId}", result.StudentId);
                 throw;
             }
         }
@@ -48,4 +54,4 @@ namespace WinFormsApp1.Repositories.Database
                 }).ToList();
         }
     }
-}
+}   

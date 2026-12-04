@@ -1,20 +1,51 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Extensions.Logging;
 using WinFormsApp1.Data;
 using WinFormsApp1.Models;
 using WinFormsApp1.Repositories.Interfaces;
 
-namespace WinFormsApp1.Repositories.DataBase
+namespace WinFormsApp1.Repositories.Database
 {
     public class FacultyRepository : IFacultyRepository
     {
         private readonly AppDbContext _context;
-        public FacultyRepository(AppDbContext context) { _context = context; }
+        private readonly ILogger<FacultyRepository> _logger;
+
+        public FacultyRepository(AppDbContext context, ILogger<FacultyRepository> logger)
+        {
+            _context = context;
+            _logger = logger;
+        }
 
         public IEnumerable<Faculty> GetAll() => _context.Faculties.ToList();
+
         public Faculty? GetById(int id) => _context.Faculties.FirstOrDefault(f => f.Id == id);
-        public void Add(Faculty faculty) { _context.Faculties.Add(faculty); _context.SaveChanges(); }
-        public void Update(Faculty faculty) { _context.Faculties.Update(faculty); _context.SaveChanges(); }
-        public void Delete(int id) { var f = GetById(id); if (f != null) { _context.Faculties.Remove(f); _context.SaveChanges(); } }
+
+        public void Add(Faculty faculty)
+        {
+            _context.Faculties.Add(faculty);
+            _context.SaveChanges();
+            _logger.LogInformation("Добавлен факультет: {Name} (ID: {Id})", faculty.Name, faculty.Id);
+        }
+
+        public void Update(Faculty faculty)
+        {
+            _context.Faculties.Update(faculty);
+            _context.SaveChanges();
+            _logger.LogInformation("Обновлен факультет: {Name} (ID: {Id})", faculty.Name, faculty.Id);
+        }
+
+        public void Delete(int id)
+        {
+            var faculty = GetById(id);
+            if (faculty != null)
+            {
+                _context.Faculties.Remove(faculty);
+                _context.SaveChanges();
+                _logger.LogInformation("Удален факультет: {Name} (ID: {Id})", faculty.Name, faculty.Id);
+            }
+        }
     }
 }

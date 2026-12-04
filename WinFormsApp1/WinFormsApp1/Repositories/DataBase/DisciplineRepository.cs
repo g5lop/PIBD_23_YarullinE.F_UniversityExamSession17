@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Extensions.Logging;
 using WinFormsApp1.Data;
 using WinFormsApp1.Models;
 using WinFormsApp1.Repositories.Interfaces;
@@ -9,10 +11,12 @@ namespace WinFormsApp1.Repositories.Database
     public class DisciplineRepository : IDisciplineRepository
     {
         private readonly AppDbContext _context;
+        private readonly ILogger<DisciplineRepository> _logger;
 
-        public DisciplineRepository(AppDbContext context)
+        public DisciplineRepository(AppDbContext context, ILogger<DisciplineRepository> logger)
         {
             _context = context;
+            _logger = logger;
         }
 
         public IEnumerable<Discipline> GetAll() => _context.Disciplines.ToList();
@@ -23,12 +27,14 @@ namespace WinFormsApp1.Repositories.Database
         {
             _context.Disciplines.Add(discipline);
             _context.SaveChanges();
+            _logger.LogInformation("Добавлена дисциплина: {Name}, Преподаватель: {Teacher} (ID: {Id})", discipline.Name, discipline.Teacher, discipline.Id);
         }
 
         public void Update(Discipline discipline)
         {
             _context.Disciplines.Update(discipline);
             _context.SaveChanges();
+            _logger.LogInformation("Обновлена дисциплина: {Name} (ID: {Id})", discipline.Name, discipline.Id);
         }
 
         public void Delete(int id)
@@ -38,6 +44,7 @@ namespace WinFormsApp1.Repositories.Database
             {
                 _context.Disciplines.Remove(discipline);
                 _context.SaveChanges();
+                _logger.LogInformation("Удалена дисциплина: {Name} (ID: {Id})", discipline.Name, discipline.Id);
             }
         }
     }
