@@ -82,9 +82,7 @@ namespace WinFormsApp1.Migrations
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     StudentId = table.Column<int>(type: "integer", nullable: false),
                     DisciplineId = table.Column<int>(type: "integer", nullable: false),
-                    Grade = table.Column<int>(type: "integer", nullable: false),
-                    StudentId1 = table.Column<int>(type: "integer", nullable: true),
-                    DisciplineId1 = table.Column<int>(type: "integer", nullable: true)
+                    Grade = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -96,21 +94,11 @@ namespace WinFormsApp1.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_ExamResults_Disciplines_DisciplineId1",
-                        column: x => x.DisciplineId1,
-                        principalTable: "Disciplines",
-                        principalColumn: "Id");
-                    table.ForeignKey(
                         name: "FK_ExamResults_Students_StudentId",
                         column: x => x.StudentId,
                         principalTable: "Students",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_ExamResults_Students_StudentId1",
-                        column: x => x.StudentId1,
-                        principalTable: "Students",
-                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateIndex(
@@ -119,19 +107,9 @@ namespace WinFormsApp1.Migrations
                 column: "DisciplineId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_ExamResults_DisciplineId1",
-                table: "ExamResults",
-                column: "DisciplineId1");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_ExamResults_StudentId",
                 table: "ExamResults",
                 column: "StudentId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_ExamResults_StudentId1",
-                table: "ExamResults",
-                column: "StudentId1");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Students_GroupId",

@@ -24,7 +24,6 @@ namespace WinFormsApp1.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-          
             modelBuilder.Entity<Student>()
                 .HasOne<StudentGroup>()
                 .WithMany()
@@ -32,13 +31,13 @@ namespace WinFormsApp1.Data
                 .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<ExamResult>()
-                .HasOne<Student>()
+                .HasOne(e => e.Student)
                 .WithMany()
                 .HasForeignKey(e => e.StudentId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<ExamResult>()
-                .HasOne<Discipline>()
+                .HasOne(e => e.Discipline)
                 .WithMany()
                 .HasForeignKey(e => e.DisciplineId)
                 .OnDelete(DeleteBehavior.Cascade);
