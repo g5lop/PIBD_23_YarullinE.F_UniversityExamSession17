@@ -56,7 +56,7 @@
             Controls.Add(btnSave);
             Controls.Add(txtName);
             Name = "FacultyEditForm";
-            Text = "FacultyEditForm";
+            Text = "Редакция факультетов";
             ResumeLayout(false);
             PerformLayout();
         }

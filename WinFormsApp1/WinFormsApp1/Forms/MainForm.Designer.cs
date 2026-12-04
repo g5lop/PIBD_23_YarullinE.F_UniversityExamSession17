@@ -45,7 +45,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { Directory, Operations });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1288, 42);
+            menuStrip1.Size = new Size(1288, 40);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -53,27 +53,27 @@
             // 
             Directory.DropDownItems.AddRange(new ToolStripItem[] { Faculties, disciplines, Groups });
             Directory.Name = "Directory";
-            Directory.Size = new Size(191, 38);
+            Directory.Size = new Size(191, 36);
             Directory.Text = "Справочники ";
             // 
             // Faculties
             // 
             Faculties.Name = "Faculties";
-            Faculties.Size = new Size(359, 44);
+            Faculties.Size = new Size(289, 44);
             Faculties.Text = "Факультеты";
             Faculties.Click += Faculties_Click;
             // 
             // disciplines
             // 
             disciplines.Name = "disciplines";
-            disciplines.Size = new Size(359, 44);
+            disciplines.Size = new Size(289, 44);
             disciplines.Text = "Дисциплины";
             disciplines.Click += disciplinesClick;
             // 
             // Groups
             // 
             Groups.Name = "Groups";
-            Groups.Size = new Size(359, 44);
+            Groups.Size = new Size(289, 44);
             Groups.Text = "Группы";
             Groups.Click += Groups_Click_1;
             // 
@@ -81,7 +81,7 @@
             // 
             Operations.DropDownItems.AddRange(new ToolStripItem[] { Students, SessionResult });
             Operations.Name = "Operations";
-            Operations.Size = new Size(147, 38);
+            Operations.Size = new Size(147, 36);
             Operations.Text = "Операции";
             // 
             // Students
@@ -108,7 +108,7 @@
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "MainForm";
-            Text = "MainForm";
+            Text = "Учёт сессии";
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);

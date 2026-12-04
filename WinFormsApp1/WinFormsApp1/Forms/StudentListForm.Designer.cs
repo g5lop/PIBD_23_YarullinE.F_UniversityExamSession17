@@ -60,7 +60,7 @@
             Controls.Add(btnAdd);
             Controls.Add(dataGridViewStudents);
             Name = "StudentListForm";
-            Text = "StudentListForm";
+            Text = "Список студентов";
             ((System.ComponentModel.ISupportInitialize)dataGridViewStudents).EndInit();
             ResumeLayout(false);
         }

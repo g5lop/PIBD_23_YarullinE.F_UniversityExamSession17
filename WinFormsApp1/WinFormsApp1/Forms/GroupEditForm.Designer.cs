@@ -57,7 +57,7 @@
             Controls.Add(btnSave);
             Controls.Add(txtGroupNumber);
             Name = "GroupEditForm";
-            Text = "GroupEditForm";
+            Text = "Редакция групп";
             ResumeLayout(false);
             PerformLayout();
         }

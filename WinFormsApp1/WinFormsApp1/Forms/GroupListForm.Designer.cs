@@ -31,6 +31,7 @@
             dataGridViewGroups = new DataGridView();
             btnAdd = new Button();
             btnDelete = new Button();
+            btnred = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridViewGroups).BeginInit();
             SuspendLayout();
             // 
@@ -63,16 +64,26 @@
             btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
             // 
+            // btnred
+            // 
+            btnred.Location = new Point(877, 303);
+            btnred.Name = "btnred";
+            btnred.Size = new Size(150, 46);
+            btnred.TabIndex = 3;
+            btnred.Text = "Изменить";
+            btnred.UseVisualStyleBackColor = true;
+            // 
             // GroupListForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1368, 651);
+            Controls.Add(btnred);
             Controls.Add(btnDelete);
             Controls.Add(btnAdd);
             Controls.Add(dataGridViewGroups);
             Name = "GroupListForm";
-            Text = "GroupListForm";
+            Text = "Список групп";
             ((System.ComponentModel.ISupportInitialize)dataGridViewGroups).EndInit();
             ResumeLayout(false);
         }
@@ -82,5 +93,6 @@
         private DataGridView dataGridViewGroups;
         private Button btnAdd;
         private Button btnDelete;
+        private Button btnred;
     }
 }

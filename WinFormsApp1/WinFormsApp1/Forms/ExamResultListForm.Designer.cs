@@ -60,7 +60,7 @@
             Controls.Add(btnAdd);
             Controls.Add(dataGridViewResults);
             Name = "ExamResultListForm";
-            Text = "ExamResultListForm";
+            Text = "Список результатов";
             ((System.ComponentModel.ISupportInitialize)dataGridViewResults).EndInit();
             ResumeLayout(false);
         }

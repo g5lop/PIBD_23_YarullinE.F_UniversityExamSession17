@@ -107,7 +107,7 @@
             Controls.Add(cmbGroup);
             Controls.Add(txtFullName);
             Name = "StudentEditForm";
-            Text = "StudentEditForm";
+            Text = "Изменение студентов";
             ((System.ComponentModel.ISupportInitialize)numAverageScore).EndInit();
             ResumeLayout(false);
             PerformLayout();

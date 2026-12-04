@@ -73,7 +73,7 @@
             Controls.Add(txtTeacher);
             Controls.Add(txtName);
             Name = "DisciplineEditForm";
-            Text = "DisciplineEditForm";
+            Text = "Редакция дисциплин";
             ResumeLayout(false);
             PerformLayout();
         }

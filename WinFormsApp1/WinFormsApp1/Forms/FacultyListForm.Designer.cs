@@ -31,6 +31,7 @@
             dataGridViewFaculties = new DataGridView();
             btnAdd = new Button();
             btnDelete = new Button();
+            btnred = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridViewFaculties).BeginInit();
             SuspendLayout();
             // 
@@ -63,16 +64,26 @@
             btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
             // 
+            // btnred
+            // 
+            btnred.Location = new Point(749, 299);
+            btnred.Name = "btnred";
+            btnred.Size = new Size(150, 46);
+            btnred.TabIndex = 3;
+            btnred.Text = "изменить";
+            btnred.UseVisualStyleBackColor = true;
+            // 
             // FacultyListForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1153, 615);
+            Controls.Add(btnred);
             Controls.Add(btnDelete);
             Controls.Add(btnAdd);
             Controls.Add(dataGridViewFaculties);
             Name = "FacultyListForm";
-            Text = "FacultyListForm";
+            Text = "Список факультетов";
             ((System.ComponentModel.ISupportInitialize)dataGridViewFaculties).EndInit();
             ResumeLayout(false);
         }
@@ -82,5 +93,6 @@
         private DataGridView dataGridViewFaculties;
         private Button btnAdd;
         private Button btnDelete;
+        private Button btnred;
     }
 }

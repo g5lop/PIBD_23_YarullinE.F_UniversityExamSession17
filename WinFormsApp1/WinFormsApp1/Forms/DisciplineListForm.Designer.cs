@@ -31,6 +31,7 @@
             dataGridViewDisciplines = new DataGridView();
             btnAdd = new Button();
             btnDelete = new Button();
+            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridViewDisciplines).BeginInit();
             SuspendLayout();
             // 
@@ -63,16 +64,26 @@
             btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
             // 
+            // button1
+            // 
+            button1.Location = new Point(864, 310);
+            button1.Name = "button1";
+            button1.Size = new Size(150, 46);
+            button1.TabIndex = 3;
+            button1.Text = "Изменить";
+            button1.UseVisualStyleBackColor = true;
+            // 
             // DisciplineListForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1206, 605);
+            Controls.Add(button1);
             Controls.Add(btnDelete);
             Controls.Add(btnAdd);
             Controls.Add(dataGridViewDisciplines);
             Name = "DisciplineListForm";
-            Text = "DisciplineListForm";
+            Text = "Список дисциплин";
             ((System.ComponentModel.ISupportInitialize)dataGridViewDisciplines).EndInit();
             ResumeLayout(false);
         }
@@ -82,5 +93,6 @@
         private DataGridView dataGridViewDisciplines;
         private Button btnAdd;
         private Button btnDelete;
+        private Button button1;
     }
 }

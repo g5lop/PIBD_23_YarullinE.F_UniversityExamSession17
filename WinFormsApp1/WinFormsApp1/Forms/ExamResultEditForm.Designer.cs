@@ -81,7 +81,7 @@
             Controls.Add(cmbDiscipline);
             Controls.Add(cmbStudent);
             Name = "ExamResultEditForm";
-            Text = "ExamResultEditForm";
+            Text = "Результат экзаменов редакция";
             ResumeLayout(false);
         }
 
