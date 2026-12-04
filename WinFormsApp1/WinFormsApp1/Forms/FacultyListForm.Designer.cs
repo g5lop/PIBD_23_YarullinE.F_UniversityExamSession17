@@ -72,6 +72,7 @@
             btnred.TabIndex = 3;
             btnred.Text = "изменить";
             btnred.UseVisualStyleBackColor = true;
+            btnred.Click += btnred_Click;
             // 
             // FacultyListForm
             // 

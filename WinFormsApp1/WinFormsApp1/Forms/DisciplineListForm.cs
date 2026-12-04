@@ -57,5 +57,19 @@ namespace WinFormsApp1.Forms
                 MessageBox.Show("Выберите строку для удаления!", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (_container != null && dataGridViewDisciplines.CurrentRow?.DataBoundItem is Discipline selected)
+            {
+                var form = _container.Resolve<DisciplineEditForm>();
+                form.DisciplineToEdit = selected;
+                if (form.ShowDialog() == DialogResult.OK) LoadData();
+            }
+            else
+            {
+                MessageBox.Show("Выберите строку для редактирования!", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
     }
 }

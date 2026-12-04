@@ -72,6 +72,7 @@
             btnred.TabIndex = 3;
             btnred.Text = "Изменить";
             btnred.UseVisualStyleBackColor = true;
+            btnred.Click += btnred_Click;
             // 
             // GroupListForm
             // 

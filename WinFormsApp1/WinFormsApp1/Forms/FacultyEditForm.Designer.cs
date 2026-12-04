@@ -47,6 +47,7 @@
             btnSave.TabIndex = 1;
             btnSave.Text = "Сохранить";
             btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click_1;
             // 
             // FacultyEditForm
             // 

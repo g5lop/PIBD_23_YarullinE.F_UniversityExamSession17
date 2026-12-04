@@ -63,6 +63,7 @@
             btnSave.TabIndex = 3;
             btnSave.Text = "Сохранить";
             btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click_1;
             // 
             // DisciplineEditForm
             // 
