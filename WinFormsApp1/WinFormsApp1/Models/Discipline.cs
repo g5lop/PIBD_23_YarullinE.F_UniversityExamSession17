@@ -4,9 +4,11 @@ namespace WinFormsApp1.Models
 {
     public class Discipline
     {
-        public int Id { get; private set; }
-        public string Name { get; private set; }
-        public string Teacher { get; private set; }
+        public int Id { get; internal set; }
+        public string Name { get; internal set; }
+        public string Teacher { get; internal set; }
+        
+        protected Discipline() { }
 
         private Discipline(int id, string name, string teacher)
         {
