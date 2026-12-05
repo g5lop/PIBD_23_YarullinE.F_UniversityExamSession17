@@ -39,12 +39,12 @@
             dataGridViewStudents.Location = new Point(75, 34);
             dataGridViewStudents.Name = "dataGridViewStudents";
             dataGridViewStudents.RowHeadersWidth = 82;
-            dataGridViewStudents.Size = new Size(480, 300);
+            dataGridViewStudents.Size = new Size(727, 228);
             dataGridViewStudents.TabIndex = 0;
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(875, 74);
+            btnAdd.Location = new Point(1136, 54);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(150, 46);
             btnAdd.TabIndex = 1;
@@ -56,7 +56,7 @@
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1255, 608);
+            ClientSize = new Size(1503, 688);
             Controls.Add(btnAdd);
             Controls.Add(dataGridViewStudents);
             Name = "StudentListForm";

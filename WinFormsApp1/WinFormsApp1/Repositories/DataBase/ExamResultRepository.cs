@@ -20,7 +20,7 @@ namespace WinFormsApp1.Repositories.Database
             _logger = logger;
         }
 
-        public IEnumerable<ExamResult> GetAll() => _context.ExamResults.ToList();
+        public IEnumerable<ExamResult> GetAll() => _context.ExamResults.AsNoTracking().ToList();
 
         public void Add(ExamResult result)
         {
@@ -44,6 +44,7 @@ namespace WinFormsApp1.Repositories.Database
         public IEnumerable<ExamResultDto> GetAllForDisplay()
         {
             return _context.ExamResults
+                .AsNoTracking()
                 .Include(e => e.Student)
                 .Include(e => e.Discipline)
                 .Select(e => new ExamResultDto
@@ -54,4 +55,4 @@ namespace WinFormsApp1.Repositories.Database
                 }).ToList();
         }
     }
-}   
+}

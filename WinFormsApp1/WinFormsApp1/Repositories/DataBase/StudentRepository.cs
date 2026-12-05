@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using WinFormsApp1.Data;
 using WinFormsApp1.Models;
@@ -19,7 +20,7 @@ namespace WinFormsApp1.Repositories.Database
             _logger = logger;
         }
 
-        public IEnumerable<Student> GetAll() => _context.Students.ToList();
+        public IEnumerable<Student> GetAll() => _context.Students.AsNoTracking().ToList();
 
         public void Add(Student student)
         {

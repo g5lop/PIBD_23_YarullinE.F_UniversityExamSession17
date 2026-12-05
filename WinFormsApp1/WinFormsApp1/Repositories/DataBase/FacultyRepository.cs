@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using WinFormsApp1.Data;
 using WinFormsApp1.Models;
@@ -19,9 +20,9 @@ namespace WinFormsApp1.Repositories.Database
             _logger = logger;
         }
 
-        public IEnumerable<Faculty> GetAll() => _context.Faculties.ToList();
+        public IEnumerable<Faculty> GetAll() => _context.Faculties.AsNoTracking().ToList();
 
-        public Faculty? GetById(int id) => _context.Faculties.FirstOrDefault(f => f.Id == id);
+        public Faculty? GetById(int id) => _context.Faculties.AsNoTracking().FirstOrDefault(f => f.Id == id);
 
         public void Add(Faculty faculty)
         {
@@ -39,7 +40,7 @@ namespace WinFormsApp1.Repositories.Database
 
         public void Delete(int id)
         {
-            var faculty = GetById(id);
+            var faculty = _context.Faculties.Find(id);
             if (faculty != null)
             {
                 _context.Faculties.Remove(faculty);

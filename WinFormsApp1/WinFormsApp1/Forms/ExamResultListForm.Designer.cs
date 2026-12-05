@@ -39,12 +39,12 @@
             dataGridViewResults.Location = new Point(91, 52);
             dataGridViewResults.Name = "dataGridViewResults";
             dataGridViewResults.RowHeadersWidth = 82;
-            dataGridViewResults.Size = new Size(480, 300);
+            dataGridViewResults.Size = new Size(807, 285);
             dataGridViewResults.TabIndex = 0;
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(871, 102);
+            btnAdd.Location = new Point(1082, 72);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(264, 47);
             btnAdd.TabIndex = 1;
@@ -56,7 +56,7 @@
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1234, 725);
+            ClientSize = new Size(1594, 847);
             Controls.Add(btnAdd);
             Controls.Add(dataGridViewResults);
             Name = "ExamResultListForm";
