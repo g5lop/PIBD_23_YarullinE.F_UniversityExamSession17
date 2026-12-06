@@ -9,21 +9,46 @@ namespace WinFormsApp1.Forms
     {
         private IDisciplineRepository? _repository;
 
-        public DisciplineEditForm() { InitializeComponent(); }
+        public Discipline? DisciplineToEdit { get; set; }
+
+        public DisciplineEditForm()
+        {
+            InitializeComponent();
+        }
 
         public DisciplineEditForm(IDisciplineRepository repository) : this()
         {
             _repository = repository;
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            if (DisciplineToEdit != null)
+            {
+                txtName.Text = DisciplineToEdit.Name;
+                txtTeacher.Text = DisciplineToEdit.Teacher;
+                Text = "Редактирование дисциплины";
+            }
+        }
+
+        private void btnSave_Click_1(object sender, EventArgs e)
         {
             if (_repository == null) return;
 
             try
             {
-                var discipline = Discipline.Create(0, txtName.Text.Trim(), txtTeacher.Text.Trim());
-                _repository.Add(discipline);
+                if (DisciplineToEdit == null)
+                {
+                    var discipline = Discipline.Create(0, txtName.Text.Trim(), txtTeacher.Text.Trim());
+                    _repository.Add(discipline);
+                }
+                else
+                {
+                    var discipline = Discipline.Create(DisciplineToEdit.Id, txtName.Text.Trim(), txtTeacher.Text.Trim());
+                    _repository.Update(discipline);
+                }
+
                 DialogResult = DialogResult.OK;
                 Close();
             }

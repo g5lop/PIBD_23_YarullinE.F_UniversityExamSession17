@@ -57,18 +57,19 @@
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(834, 8);
+            btnSave.Location = new Point(969, 12);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(150, 46);
             btnSave.TabIndex = 3;
             btnSave.Text = "Сохранить";
             btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click_1;
             // 
             // DisciplineEditForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1143, 605);
+            ClientSize = new Size(1342, 673);
             Controls.Add(btnSave);
             Controls.Add(txtTeacher);
             Controls.Add(txtName);

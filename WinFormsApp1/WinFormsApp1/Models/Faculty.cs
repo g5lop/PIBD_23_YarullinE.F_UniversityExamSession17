@@ -4,8 +4,10 @@ namespace WinFormsApp1.Models
 {
     public class Faculty
     {
-        public int Id { get; private set; }
-        public string Name { get; private set; }
+        public int Id { get; internal set; }
+        public string Name { get; internal set; }
+
+        protected Faculty() { }
 
         private Faculty(int id, string name)
         {

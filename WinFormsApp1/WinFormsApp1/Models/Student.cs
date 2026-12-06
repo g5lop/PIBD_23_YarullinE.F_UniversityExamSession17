@@ -5,12 +5,14 @@ namespace WinFormsApp1.Models
 {
     public class Student
     {
-        public int Id { get; private set; }
-        public string FullName { get; private set; }
-        public int GroupId { get; private set; }
-        public StudentStatus Status { get; private set; }
-        public decimal AverageScore { get; private set; }
-        public decimal ScholarshipAmount { get; private set; }
+        public int Id { get; internal set; }
+        public string FullName { get; internal set; }
+        public int GroupId { get; internal set; }
+        public StudentStatus Status { get; internal set; }
+        public decimal AverageScore { get; internal set; }
+        public decimal ScholarshipAmount { get; internal set; }
+
+        protected Student() { }
 
         private Student(int id, string fullName, int groupId, StudentStatus status, decimal averageScore, decimal scholarship)
         {

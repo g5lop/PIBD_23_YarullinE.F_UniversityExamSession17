@@ -4,9 +4,9 @@ namespace WinFormsApp1.Models
 {
     public class StudentGroup
     {
-        public int Id { get; private set; }
-        public string GroupNumber { get; private set; }
-
+        public int Id { get; internal set; }
+        public string GroupNumber { get; internal set; }
+        protected StudentGroup() { }
         private StudentGroup(int id, string groupNumber)
         {
             Id = id;

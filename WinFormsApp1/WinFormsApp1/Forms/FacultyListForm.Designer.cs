@@ -41,12 +41,12 @@
             dataGridViewFaculties.Location = new Point(12, 12);
             dataGridViewFaculties.Name = "dataGridViewFaculties";
             dataGridViewFaculties.RowHeadersWidth = 82;
-            dataGridViewFaculties.Size = new Size(480, 300);
+            dataGridViewFaculties.Size = new Size(811, 333);
             dataGridViewFaculties.TabIndex = 0;
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(749, 100);
+            btnAdd.Location = new Point(1217, 33);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(150, 46);
             btnAdd.TabIndex = 1;
@@ -56,7 +56,7 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(749, 196);
+            btnDelete.Location = new Point(1217, 129);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(150, 46);
             btnDelete.TabIndex = 2;
@@ -66,18 +66,19 @@
             // 
             // btnred
             // 
-            btnred.Location = new Point(749, 299);
+            btnred.Location = new Point(1217, 232);
             btnred.Name = "btnred";
             btnred.Size = new Size(150, 46);
             btnred.TabIndex = 3;
             btnred.Text = "изменить";
             btnred.UseVisualStyleBackColor = true;
+            btnred.Click += btnred_Click;
             // 
             // FacultyListForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1153, 615);
+            ClientSize = new Size(1570, 769);
             Controls.Add(btnred);
             Controls.Add(btnDelete);
             Controls.Add(btnAdd);

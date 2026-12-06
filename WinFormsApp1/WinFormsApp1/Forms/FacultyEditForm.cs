@@ -9,29 +9,53 @@ namespace WinFormsApp1.Forms
     {
         private IFacultyRepository? _repository;
 
-        public FacultyEditForm() { InitializeComponent(); }
+        public Faculty? FacultyToEdit { get; set; }
+
+        public FacultyEditForm()
+        {
+            InitializeComponent();
+        }
 
         public FacultyEditForm(IFacultyRepository repository) : this()
         {
             _repository = repository;
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            if (FacultyToEdit != null)
+            {
+                txtName.Text = FacultyToEdit.Name;
+                Text = "Редактирование факультета";
+            }
+        }
+
+        private void btnSave_Click_1(object sender, EventArgs e)
         {
             if (_repository == null) return;
 
             try
             {
-                var faculty = Faculty.Create(0, txtName.Text.Trim());
-                _repository.Add(faculty);
+                if (FacultyToEdit == null)
+                {
+                    var faculty = Faculty.Create(0, txtName.Text.Trim());
+                    _repository.Add(faculty);
+                }
+                else
+                {
+                    var faculty = Faculty.Create(FacultyToEdit.Id, txtName.Text.Trim());
+                    _repository.Update(faculty);
+                }
+
                 DialogResult = DialogResult.OK;
                 Close();
             }
-            catch (ArgumentException ex) 
+            catch (ArgumentException ex)
             {
                 MessageBox.Show(ex.Message, "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 MessageBox.Show($"Системная ошибка: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }

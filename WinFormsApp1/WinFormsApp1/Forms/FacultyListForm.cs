@@ -45,6 +45,23 @@ namespace WinFormsApp1.Forms
             }
         }
 
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            if (_container != null && dataGridViewFaculties.CurrentRow?.DataBoundItem is Faculty selected)
+            {
+                var form = _container.Resolve<FacultyEditForm>();
+                form.FacultyToEdit = selected;
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    LoadData();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Выберите строку для редактирования!", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (_repository != null && dataGridViewFaculties.CurrentRow?.DataBoundItem is Faculty selected)
@@ -57,5 +74,25 @@ namespace WinFormsApp1.Forms
                 MessageBox.Show("Выберите строку для удаления!", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+
+        private void btnred_Click(object sender, EventArgs e)
+        {
+                    
+        {
+            if (_container != null && dataGridViewFaculties.CurrentRow?.DataBoundItem is Faculty selected)
+            {
+                var form = _container.Resolve<FacultyEditForm>();
+                form.FacultyToEdit = selected;
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    LoadData();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Выберите строку для редактирования!", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+    }
     }
 }

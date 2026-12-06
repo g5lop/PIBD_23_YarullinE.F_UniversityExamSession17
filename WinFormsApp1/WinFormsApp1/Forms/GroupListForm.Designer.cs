@@ -41,12 +41,12 @@
             dataGridViewGroups.Location = new Point(12, 12);
             dataGridViewGroups.Name = "dataGridViewGroups";
             dataGridViewGroups.RowHeadersWidth = 82;
-            dataGridViewGroups.Size = new Size(480, 300);
+            dataGridViewGroups.Size = new Size(713, 279);
             dataGridViewGroups.TabIndex = 0;
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(877, 66);
+            btnAdd.Location = new Point(1017, 26);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(150, 46);
             btnAdd.TabIndex = 1;
@@ -56,7 +56,7 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(877, 183);
+            btnDelete.Location = new Point(1017, 143);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(150, 46);
             btnDelete.TabIndex = 2;
@@ -66,12 +66,13 @@
             // 
             // btnred
             // 
-            btnred.Location = new Point(877, 303);
+            btnred.Location = new Point(1017, 263);
             btnred.Name = "btnred";
             btnred.Size = new Size(150, 46);
             btnred.TabIndex = 3;
             btnred.Text = "Изменить";
             btnred.UseVisualStyleBackColor = true;
+            btnred.Click += btnred_Click;
             // 
             // GroupListForm
             // 

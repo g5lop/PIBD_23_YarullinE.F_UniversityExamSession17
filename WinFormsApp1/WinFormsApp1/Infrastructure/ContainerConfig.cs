@@ -1,8 +1,11 @@
-﻿using System;
-using Autofac;
+﻿using Autofac;
+using WinFormsApp1.Data;
 using WinFormsApp1.Forms;
+using WinFormsApp1.Repositories.Database; 
 using WinFormsApp1.Repositories.Interfaces;
-using WinFormsApp1.Repositories.Stubs;
+using Microsoft.Extensions.Logging;
+using Serilog.Extensions.Logging;
+using Serilog;
 
 namespace WinFormsApp1.Infrastructure
 {
@@ -12,17 +15,13 @@ namespace WinFormsApp1.Infrastructure
         {
             var builder = new ContainerBuilder();
 
-            builder.RegisterType<FacultyRepositoryStub>().As<IFacultyRepository>().SingleInstance();
-            builder.RegisterType<DisciplineRepositoryStub>().As<IDisciplineRepository>().SingleInstance();
-            builder.RegisterType<StudentGroupRepositoryStub>().As<IStudentGroupRepository>().SingleInstance();
+            builder.RegisterType<AppDbContext>().AsSelf().InstancePerDependency();
 
-            builder.RegisterType<StudentRepositoryStub>().As<IStudentRepository>().SingleInstance();
-            builder.RegisterType<StudentListForm>().AsSelf();
-            builder.RegisterType<StudentEditForm>().AsSelf();
-
-            builder.RegisterType<ExamResultRepositoryStub>().As<IExamResultRepository>().SingleInstance();
-            builder.RegisterType<ExamResultListForm>().AsSelf();
-            builder.RegisterType<ExamResultEditForm>().AsSelf();
+            builder.RegisterType<FacultyRepository>().As<IFacultyRepository>().InstancePerDependency();
+            builder.RegisterType<DisciplineRepository>().As<IDisciplineRepository>().InstancePerDependency();
+            builder.RegisterType<StudentGroupRepository>().As<IStudentGroupRepository>().InstancePerDependency();
+            builder.RegisterType<StudentRepository>().As<IStudentRepository>().InstancePerDependency();
+            builder.RegisterType<ExamResultRepository>().As<IExamResultRepository>().InstancePerDependency();
 
             builder.RegisterType<MainForm>().AsSelf();
             builder.RegisterType<FacultyListForm>().AsSelf();
@@ -31,6 +30,14 @@ namespace WinFormsApp1.Infrastructure
             builder.RegisterType<DisciplineEditForm>().AsSelf();
             builder.RegisterType<GroupListForm>().AsSelf();
             builder.RegisterType<GroupEditForm>().AsSelf();
+            builder.RegisterType<StudentListForm>().AsSelf();
+            builder.RegisterType<StudentEditForm>().AsSelf();
+            builder.RegisterType<ExamResultListForm>().AsSelf();
+            builder.RegisterType<ExamResultEditForm>().AsSelf();
+
+            var loggerFactory = new SerilogLoggerFactory(Log.Logger);
+            builder.RegisterInstance(loggerFactory).As<ILoggerFactory>().SingleInstance();
+            builder.RegisterGeneric(typeof(Logger<>)).As(typeof(ILogger<>)).SingleInstance();
 
             return builder.Build();
         }
