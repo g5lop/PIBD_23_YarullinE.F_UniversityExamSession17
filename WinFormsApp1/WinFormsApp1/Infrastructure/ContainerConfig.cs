@@ -43,6 +43,12 @@ namespace WinFormsApp1.Infrastructure
             builder.RegisterType<DirectoryReport>().AsSelf();
             builder.RegisterType<FormDirectoryReport>().AsSelf();
 
+            builder.RegisterType<ExamReport>().AsSelf();
+            builder.RegisterType<FormExamReport>().AsSelf();
+
+            builder.RegisterType<GradeDistributionReport>().AsSelf();
+            builder.RegisterType<FormGradeReport>().AsSelf();
+
             return builder.Build();
         }
     }

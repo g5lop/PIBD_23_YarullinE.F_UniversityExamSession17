@@ -65,14 +65,27 @@ namespace WinFormsApp1.Forms
 
         private void ExcelReportMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Excel-отчет будет реализован на следующем шаге.",
-                            "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            try
+            {
+                if (_container != null)
+                {
+                    var form = _container.Resolve<FormExamReport>();
+                    form.ShowDialog();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void PdfReportMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("PDF-отчет будет реализован на следующем шаге.",
-                            "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (_container != null)
+            {
+                var form = _container.Resolve<FormGradeReport>();
+                form.ShowDialog();
+            }
         }
         private void SessionResult_Click(object sender, EventArgs e)
         {
