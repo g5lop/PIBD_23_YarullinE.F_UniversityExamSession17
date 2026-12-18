@@ -36,16 +36,21 @@
             Operations = new ToolStripMenuItem();
             Students = new ToolStripMenuItem();
             SessionResult = new ToolStripMenuItem();
+            ReportsMenu = new ToolStripMenuItem();
+            WordReportMenuItem = new ToolStripMenuItem();
+            ExcelReportMenuItem = new ToolStripMenuItem();
+            PdfReportMenuItem = new ToolStripMenuItem();
+
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(32, 32);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { Directory, Operations });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { Directory, Operations, ReportsMenu });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1288, 40);
+            menuStrip1.Size = new Size(1288, 42);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -53,8 +58,8 @@
             // 
             Directory.DropDownItems.AddRange(new ToolStripItem[] { Faculties, disciplines, Groups });
             Directory.Name = "Directory";
-            Directory.Size = new Size(191, 36);
-            Directory.Text = "Справочники ";
+            Directory.Size = new Size(191, 38);
+            Directory.Text = "Справочники";
             // 
             // Faculties
             // 
@@ -81,22 +86,50 @@
             // 
             Operations.DropDownItems.AddRange(new ToolStripItem[] { Students, SessionResult });
             Operations.Name = "Operations";
-            Operations.Size = new Size(147, 36);
+            Operations.Size = new Size(147, 38);
             Operations.Text = "Операции";
             // 
             // Students
             // 
             Students.Name = "Students";
-            Students.Size = new Size(355, 44);
+            Students.Size = new Size(359, 44);
             Students.Text = "Студенты";
             Students.Click += Students_Click;
             // 
             // SessionResult
             // 
             SessionResult.Name = "SessionResult";
-            SessionResult.Size = new Size(355, 44);
+            SessionResult.Size = new Size(359, 44);
             SessionResult.Text = "Результаты Сессии";
             SessionResult.Click += SessionResult_Click;
+            // 
+            // ReportsMenu
+            // 
+            ReportsMenu.DropDownItems.AddRange(new ToolStripItem[] { WordReportMenuItem, ExcelReportMenuItem, PdfReportMenuItem });
+            ReportsMenu.Name = "ReportsMenu";
+            ReportsMenu.Size = new Size(147, 38);
+            ReportsMenu.Text = "Отчеты";
+            // 
+            // WordReportMenuItem
+            // 
+            WordReportMenuItem.Name = "WordReportMenuItem";
+            WordReportMenuItem.Size = new Size(359, 44);
+            WordReportMenuItem.Text = "Справочники (Word)";
+            WordReportMenuItem.Click += WordReportMenuItem_Click;
+            // 
+            // ExcelReportMenuItem
+            // 
+            ExcelReportMenuItem.Name = "ExcelReportMenuItem";
+            ExcelReportMenuItem.Size = new Size(359, 44);
+            ExcelReportMenuItem.Text = "Успеваемость (Excel)";
+            ExcelReportMenuItem.Click += ExcelReportMenuItem_Click;
+            // 
+            // PdfReportMenuItem
+            // 
+            PdfReportMenuItem.Name = "PdfReportMenuItem";
+            PdfReportMenuItem.Size = new Size(359, 44);
+            PdfReportMenuItem.Text = "Распределение оценок (PDF)";
+            PdfReportMenuItem.Click += PdfReportMenuItem_Click;
             // 
             // MainForm
             // 
@@ -125,5 +158,9 @@
         private ToolStripMenuItem Operations;
         private ToolStripMenuItem Students;
         private ToolStripMenuItem SessionResult;
+        private ToolStripMenuItem ReportsMenu;
+        private ToolStripMenuItem WordReportMenuItem;
+        private ToolStripMenuItem ExcelReportMenuItem;
+        private ToolStripMenuItem PdfReportMenuItem;
     }
 }

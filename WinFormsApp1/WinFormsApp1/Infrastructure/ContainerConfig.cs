@@ -1,11 +1,12 @@
 ﻿using Autofac;
+using Microsoft.Extensions.Logging;
+using Serilog;
+using Serilog.Extensions.Logging;
 using WinFormsApp1.Data;
 using WinFormsApp1.Forms;
+using WinFormsApp1.Reports;
 using WinFormsApp1.Repositories.Database; 
 using WinFormsApp1.Repositories.Interfaces;
-using Microsoft.Extensions.Logging;
-using Serilog.Extensions.Logging;
-using Serilog;
 
 namespace WinFormsApp1.Infrastructure
 {
@@ -38,6 +39,9 @@ namespace WinFormsApp1.Infrastructure
             var loggerFactory = new SerilogLoggerFactory(Log.Logger);
             builder.RegisterInstance(loggerFactory).As<ILoggerFactory>().SingleInstance();
             builder.RegisterGeneric(typeof(Logger<>)).As(typeof(ILogger<>)).SingleInstance();
+
+            builder.RegisterType<DirectoryReport>().AsSelf();
+            builder.RegisterType<FormDirectoryReport>().AsSelf();
 
             return builder.Build();
         }

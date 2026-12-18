@@ -54,7 +54,26 @@ namespace WinFormsApp1.Forms
                 form.ShowDialog();
             }
         }
+        private void WordReportMenuItem_Click(object sender, EventArgs e)
+        {
+            if (_container != null)
+            {
+                var form = _container.Resolve<FormDirectoryReport>();
+                form.ShowDialog();
+            }
+        }
 
+        private void ExcelReportMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Excel-отчет будет реализован на следующем шаге.",
+                            "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void PdfReportMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("PDF-отчет будет реализован на следующем шаге.",
+                            "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
         private void SessionResult_Click(object sender, EventArgs e)
         {
             if (_container != null)
@@ -71,7 +90,7 @@ namespace WinFormsApp1.Forms
                 var form = _container.Resolve<DisciplineListForm>();
                 form.ShowDialog();
             }
-            
+
         }
 
         private void Groups_Click_1(object sender, EventArgs e)
@@ -81,7 +100,9 @@ namespace WinFormsApp1.Forms
                 var form = _container.Resolve<GroupListForm>();
                 form.ShowDialog();
             }
-            
+
         }
+
+
     }
 }
