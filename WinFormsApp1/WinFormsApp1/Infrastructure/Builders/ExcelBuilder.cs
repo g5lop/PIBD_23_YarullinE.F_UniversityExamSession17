@@ -73,12 +73,10 @@ namespace WinFormsApp1.Builders
                 CustomWidth = true
             }));
 
-            // Шапка — жирная с рамкой
             for (var j = 0; j < data.First().Length; ++j)
                 CreateCell(j, _rowIndex, data.First()[j], StyleIndex.BoldTextWithBorder);
             _rowIndex++;
 
-            // Средние строки — обычный текст с рамкой
             for (var i = 1; i < data.Count - 1; ++i)
             {
                 for (var j = 0; j < data[i].Length; ++j)
@@ -86,7 +84,6 @@ namespace WinFormsApp1.Builders
                 _rowIndex++;
             }
 
-            // Последняя строка — жирная с рамкой (итог)
             for (var j = 0; j < data.Last().Length; ++j)
                 CreateCell(j, _rowIndex, data.Last()[j], StyleIndex.BoldTextWithBorder);
             _rowIndex++;
@@ -118,7 +115,6 @@ namespace WinFormsApp1.Builders
                 worksheet.Append(_mergeCells);
             }
 
-            // ТОЛЬКО ТЕПЕРЬ присваиваем
             worksheetPart.Worksheet = worksheet;
 
             var sheets = spreadsheetDocument.WorkbookPart!.Workbook.AppendChild(new Sheets());
@@ -136,7 +132,6 @@ namespace WinFormsApp1.Builders
             var workbookStylesPart = workbookPart.AddNewPart<WorkbookStylesPart>();
             workbookStylesPart.Stylesheet = new Stylesheet();
 
-            // Шрифты: 0 — обычный, 1 — жирный
             var fonts = new Fonts()
             {
                 Count = 2,
@@ -165,7 +160,6 @@ namespace WinFormsApp1.Builders
             });
             workbookStylesPart.Stylesheet.Append(fonts);
 
-            // ЗАЛИВКИ: ОБЯЗАТЕЛЬНО 2 (none + gray125)
             var fills = new Fills() { Count = 2 };
             fills.Append(new Fill
             {
@@ -183,7 +177,6 @@ namespace WinFormsApp1.Builders
             });
             workbookStylesPart.Stylesheet.Append(fills);
 
-            // Границы: 0 — без границ, 1 — со всеми границами
             var borders = new Borders() { Count = 2 };
             borders.Append(new Border
             {
@@ -203,7 +196,6 @@ namespace WinFormsApp1.Builders
             });
             workbookStylesPart.Stylesheet.Append(borders);
 
-            // Форматы ячеек: 4 комбинации
             var cellFormats = new CellFormats() { Count = 4 };
             cellFormats.Append(new CellFormat
             {

@@ -57,7 +57,8 @@ namespace WinFormsApp1.Builders
                 Body body = mainPart.Document.AppendChild(new Body());
 
                 bool inTable = false;
-                Table table = null;
+                Table? table = null;
+                int[] widths = Array.Empty<int>();
 
                 foreach (var line in _content)
                 {
@@ -79,34 +80,38 @@ namespace WinFormsApp1.Builders
                         inTable = true;
                         table = body.AppendChild(new Table());
                         table.AppendChild(new TableProperties(
+                            new TableWidth { Type = TableWidthUnitValues.Pct, Width = "5000" },
                             new TableBorders(
                                 new TopBorder { Val = BorderValues.Single, Size = 8 },
-                                new BottomBorder { Val = BorderValues.Single, Size = 8 },
                                 new LeftBorder { Val = BorderValues.Single, Size = 8 },
+                                new BottomBorder { Val = BorderValues.Single, Size = 8 },
                                 new RightBorder { Val = BorderValues.Single, Size = 8 },
                                 new InsideHorizontalBorder { Val = BorderValues.Single, Size = 8 },
                                 new InsideVerticalBorder { Val = BorderValues.Single, Size = 8 }
-                            )
+                            ),
+                            new TableLayout { Type = TableLayoutValues.Fixed }
                         ));
 
                         var headers = line.Substring(12).Split('|');
+                        widths = headers.Length == 2 && headers[0] == "ID"
+                            ? new[] { 750, 4250 }
+                            : Enumerable.Repeat(5000 / headers.Length, headers.Length).ToArray();
+                        table.AppendChild(new TableGrid(widths.Select(_ => new GridColumn())));
                         var headerRow = new TableRow();
-                        foreach (var h in headers)
+                        for (int i = 0; i < headers.Length; i++)
                         {
-                            var run = new Run(new RunProperties(new Bold()), new Text(h));
-                            var cell = new TableCell(new Paragraph(run));
-                            headerRow.AppendChild(cell);
+                            var run = new Run(new RunProperties(new Bold()), new Text(headers[i]));
+                            headerRow.AppendChild(CreateCell(run, widths[i]));
                         }
                         table.AppendChild(headerRow);
                     }
                     else if (line.StartsWith("ROW:") && inTable && table != null)
                     {
-                        var cells = line.Substring(4).Split('|');
+                        var cells = line.Substring(4).Split('|', widths.Length);
                         TableRow row = new TableRow();
-                        foreach (var c in cells)
+                        for (int i = 0; i < cells.Length; i++)
                         {
-                            TableCell cell = new TableCell(new Paragraph(new Run(new Text(c))));
-                            row.AppendChild(cell);
+                            row.AppendChild(CreateCell(new Run(new Text(cells[i])), widths[i]));
                         }
                         table.AppendChild(row);
                     }
@@ -119,6 +124,15 @@ namespace WinFormsApp1.Builders
                 mainPart.Document.Save();
             }
         }
+
+        private static TableCell CreateCell(Run run, int width) =>
+            new TableCell(
+                new TableCellProperties(new TableCellWidth
+                {
+                    Type = TableWidthUnitValues.Pct,
+                    Width = width.ToString()
+                }),
+                new Paragraph(run));
     }
 
 }

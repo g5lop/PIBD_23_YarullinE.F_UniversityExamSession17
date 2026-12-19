@@ -77,7 +77,8 @@ namespace WinFormsApp1.Reports
         {
             "Excellent" => "Отлично",
             "Good" => "Хорошо",
-            "Fair" => "Удовл.",
+            "Satisfactory" => "Удовл.",      
+            "Fair" => "Удовл.",              
             "Poor" => "Неудовл.",
             _ => grade
         };
@@ -86,7 +87,8 @@ namespace WinFormsApp1.Reports
         {
             "Excellent" => 5,
             "Good" => 4,
-            "Fair" => 3,
+            "Satisfactory" => 3,             
+            "Fair" => 3,                  
             "Poor" => 2,
             _ => 0
         };

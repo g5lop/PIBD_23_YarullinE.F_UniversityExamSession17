@@ -5,7 +5,7 @@ using System.Linq;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Shapes.Charts;
 using MigraDoc.Rendering;
-using PdfSharp.Fonts;   // ← НОВОЕ
+using PdfSharp.Fonts;   
 
 namespace WinFormsApp1.Builders
 {
@@ -14,7 +14,6 @@ namespace WinFormsApp1.Builders
         private readonly string _filePath;
         private readonly Document _document;
 
-        // ← НОВОЕ: ставим резолвер системных шрифтов ДО первого рендера
         static PdfBuilder()
         {
             if (GlobalFontSettings.FontResolver == null)
@@ -47,11 +46,13 @@ namespace WinFormsApp1.Builders
                 return this;
 
             var chart = new Chart(ChartType.Pie2D);
+
             var series = chart.SeriesCollection.AddSeries();
             series.Add(data.Select(x => x.Value).ToArray());
 
             var xseries = chart.XValues.AddXSeries();
             xseries.Add(data.Select(x => x.Caption).ToArray());
+            chart.BottomArea.AddLegend();
 
             chart.DataLabel.Type = DataLabelType.Percent;
             chart.DataLabel.Position = DataLabelPosition.OutsideEnd;
