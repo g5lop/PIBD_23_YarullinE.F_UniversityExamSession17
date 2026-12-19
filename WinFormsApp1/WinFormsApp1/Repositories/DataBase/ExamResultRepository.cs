@@ -30,8 +30,8 @@ namespace WinFormsApp1.Repositories.Database
                 _context.ExamResults.Add(result);
                 _context.SaveChanges();
                 transaction.Commit();
-
-                _logger.LogInformation("Добавлена оценка: Студент ID {StudentId}, Дисциплина ID {DisciplineId}, Оценка: {Grade}", result.StudentId, result.DisciplineId, result.Grade);
+                _logger.LogInformation("Добавлена оценка: Студент ID {StudentId}, Дисциплина ID {DisciplineId}, Оценка: {Grade}, Дата: {Date}",
+                    result.StudentId, result.DisciplineId, result.Grade, result.ExamDate);
             }
             catch (Exception ex)
             {
@@ -50,9 +50,38 @@ namespace WinFormsApp1.Repositories.Database
                 .Select(e => new ExamResultDto
                 {
                     StudentName = e.Student != null ? e.Student.FullName : "Неизвестно",
+                    GroupName = e.Student != null
+                        ? _context.StudentGroups.Where(g => g.Id == e.Student.GroupId).Select(g => g.GroupNumber).FirstOrDefault() ?? "—"
+                        : "—",
                     DisciplineName = e.Discipline != null ? e.Discipline.Name : "Неизвестно",
-                    GradeText = e.Grade.ToString()
+                    GradeText = e.Grade.ToString(),
+                    ExamDate = e.ExamDate
                 }).ToList();
+        }
+
+        public IEnumerable<ExamResultDto> GetByPeriod(int disciplineId, DateTime from, DateTime to)
+        {
+            _logger.LogInformation("Выборка результатов за период с {From} по {To} по дисциплине ID {DisciplineId}",
+                from, to, disciplineId);
+
+            return _context.ExamResults
+                .AsNoTracking()
+                .Include(e => e.Student)
+                .Include(e => e.Discipline)
+                .Where(e => e.DisciplineId == disciplineId
+                         && e.ExamDate >= from
+                         && e.ExamDate <= to)
+                .Select(e => new ExamResultDto
+                {
+                    StudentName = e.Student != null ? e.Student.FullName : "Неизвестно",
+                    GroupName = e.Student != null
+                        ? _context.StudentGroups.Where(g => g.Id == e.Student.GroupId).Select(g => g.GroupNumber).FirstOrDefault() ?? "—"
+                        : "—",
+                    DisciplineName = e.Discipline != null ? e.Discipline.Name : "Неизвестно",
+                    GradeText = e.Grade.ToString(),
+                    ExamDate = e.ExamDate
+                })
+                .ToList();
         }
     }
 }

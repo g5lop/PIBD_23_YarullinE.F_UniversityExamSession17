@@ -6,14 +6,17 @@ using Microsoft.Extensions.Configuration;
 using Serilog;
 using WinFormsApp1.Forms;
 using WinFormsApp1.Infrastructure;
+using PdfSharp.Fonts;
 
 namespace WinFormsApp1
 {
     internal static class Program
     {
+        
         [STAThread]
         static void Main()
         {
+            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
             var builder = new ConfigurationBuilder()
                 .SetBasePath(Directory.GetCurrentDirectory())
                 .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);

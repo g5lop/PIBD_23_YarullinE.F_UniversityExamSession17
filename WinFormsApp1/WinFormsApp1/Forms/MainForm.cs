@@ -54,7 +54,39 @@ namespace WinFormsApp1.Forms
                 form.ShowDialog();
             }
         }
+        private void WordReportMenuItem_Click(object sender, EventArgs e)
+        {
+            if (_container != null)
+            {
+                var form = _container.Resolve<FormDirectoryReport>();
+                form.ShowDialog();
+            }
+        }
 
+        private void ExcelReportMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (_container != null)
+                {
+                    var form = _container.Resolve<FormExamReport>();
+                    form.ShowDialog();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void PdfReportMenuItem_Click(object sender, EventArgs e)
+        {
+            if (_container != null)
+            {
+                var form = _container.Resolve<FormGradeReport>();
+                form.ShowDialog();
+            }
+        }
         private void SessionResult_Click(object sender, EventArgs e)
         {
             if (_container != null)
@@ -71,7 +103,7 @@ namespace WinFormsApp1.Forms
                 var form = _container.Resolve<DisciplineListForm>();
                 form.ShowDialog();
             }
-            
+
         }
 
         private void Groups_Click_1(object sender, EventArgs e)
@@ -81,7 +113,9 @@ namespace WinFormsApp1.Forms
                 var form = _container.Resolve<GroupListForm>();
                 form.ShowDialog();
             }
-            
+
         }
+
+
     }
 }
